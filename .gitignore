@@ -3,3 +3,6 @@ dist
 .DS_Store
 data/notable_ai_models.csv
 *.log
+
+__pycache__
+*.pyc
