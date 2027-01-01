@@ -13,11 +13,18 @@ A small cleaning of the [Epoch AI notable AI models](https://epoch.ai/data/notab
 - `src/components/explorer.tsx` — the notebook page
 - `src/components/charts.tsx` — the charts
 - `src/data/meta.json` — source, license, retrieval date, row count (1,120)
+- `src/data/parts/` — the cleaned rows, split into `p00.json`–`p27.json`
 
 Cite as: Epoch AI, Notable AI Models, retrieved 1 January 2027, CC BY. This notebook only rearranges fields from that file.
 
-## About the data file
+## The data file
 
-The cleaned extract is one JSON file, `src/data/notable.json`, about 300KB. The page code imports that path. This repo does not include the full file yet: the upload path used here cannot send a file that large in one commit. The source CSV above is the original. A few sample parts are in `src/data/parts/` so the shape of a cleaned row is visible.
+The cleaned extract is 1,120 rows, about 300KB. It is stored as parts under `src/data/parts/` because the upload path cannot send one file that large. Join them with:
 
-This folder is the notebook itself, not a standalone app you can `npm install`. The interactive page runs in the Grok app preview. GitHub is for reading the code.
+```
+python scripts/join_parts.py
+```
+
+That writes `src/data/notable.json`, which the page code imports.
+
+This folder is the notebook itself, not a standalone app you can `npm install`. The interactive page runs in the Grok app preview. GitHub is for reading the code. No API keys or private endpoints are in this repository.
