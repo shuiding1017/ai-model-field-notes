@@ -1,0 +1,9 @@
+{
+  "source": "Epoch AI, Notable AI Models",
+  "csv": "https://epoch.ai/data/notable_ai_models.csv",
+  "page": "https://epoch.ai/data/notable-ai-models",
+  "docs": "https://epoch.ai/data/ai-models-documentation",
+  "license": "CC BY",
+  "retrieved": "2027-01-01",
+  "rows": 1120
+}
