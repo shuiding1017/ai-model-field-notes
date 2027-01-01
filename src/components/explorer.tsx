@@ -64,7 +64,7 @@ export function Explorer() {
   const withParams = rows.filter((row) => row.params != null).length;
   const withAccess = rows.filter((row) => row.access !== "unknown").length;
   const withCode = rows.filter((row) => row.code !== "unknown").length;
-  const openWeights = rows.filter((row) => row.weights === "yes").length;
+  const frontier = rows.filter((row) => row.frontier).length;
 
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount - 1);
@@ -221,7 +221,8 @@ export function Explorer() {
         <h2 className="font-serif text-3xl">What is filled in</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted">
           Coverage inside the current cut. A short bar means the chart above is leaning on a
-          minority of the rows.
+          minority of the rows. Epoch marks {frontier} of these rows as frontier; that flag is
+          copied, not recomputed.
         </p>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <Coverage label="Training compute" filled={withFlop} total={rows.length} />
@@ -261,7 +262,14 @@ export function Explorer() {
                 slice.map((row) => (
                   <tr key={`${row.name}-${row.year}-${row.org}`} className="border-t border-line">
                     <td className="px-3 py-3">
-                      <div className="font-medium">{row.name}</div>
+                      <div className="font-medium">
+                        {row.name}
+                        {row.frontier ? (
+                          <span className="ml-2 text-xs font-medium tracking-wide text-ochre uppercase">
+                            Frontier
+                          </span>
+                        ) : null}
+                      </div>
                       <div className="text-muted">
                         {row.domains.length > 0 ? row.domains.slice(0, 3).join(", ") : "Domain not listed"}
                       </div>
@@ -326,8 +334,9 @@ export function Explorer() {
             published.
           </li>
           <li>
-            Weight access is grouped: unrestricted open weights; open weights with a
-            non-commercial or restricted license; API or hosted use; unreleased; not recorded.
+            Frontier is Epoch’s own flag, copied as written. It is shown on the row. It is not
+            recomputed from FLOP or parameters, and a blank flag is not treated as “not frontier”
+            in any other sense than “the cell was not marked true.”
           </li>
         </ol>
         <p className="mt-6 max-w-2xl text-sm text-muted">
